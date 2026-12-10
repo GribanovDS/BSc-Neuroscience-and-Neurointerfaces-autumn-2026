@@ -17,9 +17,9 @@ from CapsuleSDK.DeviceLocator import DeviceLocator
 from CapsuleSDK.DeviceType import DeviceType
 
 
-DEVICE_TYPE = DeviceType.Noise
+DEVICE_TYPE = DeviceType.Band
 BIPOLAR_CHANNELS = False
-TARGET_SERIAL = None
+TARGET_SERIAL = "822587"
 EEG_SECONDS = 5
 UPDATE_MS = 50
 

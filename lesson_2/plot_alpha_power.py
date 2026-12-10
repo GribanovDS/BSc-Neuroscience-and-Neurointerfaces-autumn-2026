@@ -17,14 +17,14 @@ from CapsuleSDK.DeviceLocator import DeviceLocator
 from CapsuleSDK.DeviceType import DeviceType
 
 
-DEVICE_TYPE = DeviceType.Noise
+DEVICE_TYPE = DeviceType.Band
 BIPOLAR_CHANNELS = False
-TARGET_SERIAL = None
+TARGET_SERIAL = "822587"
 EEG_SECONDS = 5
 PSD_MAX_HZ = 40
 ALPHA_LOW_HZ = 8
 ALPHA_HIGH_HZ = 13
-ALPHA_HISTORY_SECONDS = 20
+ALPHA_HISTORY_SECONDS = 60
 UPDATE_MS = 100
 
 locator = None
@@ -240,8 +240,8 @@ def main():
     locator.set_on_devices_list(on_devices)
 
     print("Ищем...")
-    locator.request_devices(DEVICE_TYPE, 15)
-    if not wait_for(device_found, 20):
+    locator.request_devices(DEVICE_TYPE, 30)
+    if not wait_for(device_found, 40):
         raise RuntimeError("Не удалось найти устройство")
 
     device.set_on_connection_status_changed(on_connection)
